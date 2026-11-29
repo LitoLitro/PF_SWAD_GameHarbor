@@ -18,6 +18,7 @@ export const routes: Routes = [{ path: '', component: MainLayoutComponent, child
  { path: 'ordenes', component: FeaturePageComponent, canActivate: [authGuard], title: 'Historial de órdenes · GameHarbor' },
  { path: 'historial', redirectTo: 'ordenes', pathMatch: 'full' },
  { path: 'biblioteca', component: FeaturePageComponent, canActivate: [authGuard], title: 'Biblioteca · GameHarbor' },
+ { path: 'jugar/:id', canActivate: [authGuard], title: 'Jugar · GameHarbor', loadComponent: () => import('./features/play/play-page.component').then(m => m.PlayPageComponent) },
  { path: 'cloud', component: FeaturePageComponent, canActivate: [authGuard], title: 'Cloud Gaming · GameHarbor' },
  { path: 'recomendaciones', component: FeaturePageComponent, canActivate: [authGuard], title: 'Recomendaciones · GameHarbor' },
  { path: '**', redirectTo: '' },

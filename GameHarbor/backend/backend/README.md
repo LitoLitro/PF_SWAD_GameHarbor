@@ -16,6 +16,21 @@ El esquema de la BD lo crean los scripts de `/database`; Hibernate **no** modifi
 
 Pruebas (no necesitan SQL Server, usan H2 en memoria): `mvn test`.
 
+Para usar el modelo, instala las dependencias con `python -m pip install -r requirements.txt`
+desde `GameHarbor/machine-learning` y ejecuta `python app.py`. Spring consulta
+`http://127.0.0.1:5000` por defecto. Usa `ML_API_URL` para apuntar a otro servicio privado.
+Las compras y el saldo se leen de SQL Server en cada solicitud. El modelo usa el catálogo
+y las afinidades de los CSV de entrenamiento. Si Flask no responde, se muestran las
+recomendaciones guardadas disponibles para el usuario.
+
+En una base ya creada, aplica `GameHarborCaratulas.sql` para completar las rutas de imagen
+vacías de los títulos de ejemplo.
+
+Ejecuta `GameHarborJuegosExtra.sql` después de los datos iniciales para agregar Vice City, Rocket League
+y Need for Speed: Most Wanted (2005).
+El script retira Abisal Aurora y Solstice Drift del catálogo conservando los registros existentes.
+Rocket League enlaza a la descarga oficial de Epic Games y a la alternativa de navegador RocketGoal.
+
 Usuarios de prueba (después del script de claves): `lucia@gameharbor.com` / `Test1234!`
 (también `diego@`, `ana@` y `admin@gameharbor.com`).
 

@@ -1,4 +1,4 @@
-﻿<section class="feature-page">
+<section class="feature-page">
  <p class="eyebrow">{{title()}}</p><div class="feature-heading"><div><h1>{{heading()}}</h1><p>{{description()}}</p></div></div>
  @if(loading()){<app-loading label="Cargando…"/>}
  @if(error()){<p class="api-error" role="alert">{{error()}}</p><button class="button button--outline" (click)="load()">Reintentar</button>}
@@ -17,7 +17,33 @@
   @if(!loading() && orders().length){@for(o of orders();track o.id){<article class="data-card"><header><h2>Orden #{{o.id}}</h2><span>{{o.estado}}</span></header><p>{{o.fecha | date:'medium'}} · {{o.metodoPago}}</p><ul>@for(d of o.detalles;track d.juegoId){<li>{{d.titulo}} · {{d.cantidad}} × S/ {{d.precioUnitario | number:'1.2-2'}}</li>}</ul><strong>Total S/ {{o.total | number:'1.2-2'}}</strong></article>}}@else if(!loading() && !error()){<app-empty-state title="Sin órdenes" message="Tus órdenes aparecerán después de una compra simulada."/>}
  }
  @if(section()==='biblioteca'){
-  @if(!loading() && library().length){<div class="catalog-grid">@for(item of library();track item.juegoId){<article class="data-card"><h2><a [routerLink]="['/catalogo',item.juegoId]">{{item.titulo}}</a></h2><p>Adquirido: {{item.fechaAdquisicion | date:'mediumDate'}}</p>@if(item.requiereCloud){<button class="button button--green" (click)="startCloud(item.juegoId)">Iniciar sesión Cloud</button>}</article>}</div>}
+  @if (!loading() && library().length) {
+    <div class="library-list">
+      @for (item of library(); track item.juegoId) {
+        <article class="library-item">
+          @if (item.imagenUrl) {
+            <img class="library-cover" [src]="item.imagenUrl" alt="" loading="lazy">
+          } @else {
+            <span class="library-cover" aria-hidden="true">GH</span>
+          }
+          <div class="library-info">
+            <h2><a [routerLink]="['/catalogo', item.juegoId]">{{ item.titulo }}</a></h2>
+            <p>Adquirido el {{ item.fechaAdquisicion | date:'mediumDate' }}</p>
+          </div>
+          <div class="library-actions">
+            @if (findExternalGame(item.titulo); as external) {
+              <a class="button button--small" [href]="external.playUrl" target="_blank" rel="noopener noreferrer">{{ external.playLabel }} ↗</a>
+            } @else {
+              <a class="button button--small" [routerLink]="['/jugar', item.juegoId]">Jugar</a>
+              @if (item.requiereCloud) {
+                <button type="button" class="button button--outline button--small" (click)="startCloud(item.juegoId)" [disabled]="busy()">Iniciar sesión Cloud</button>
+              }
+            }
+          </div>
+        </article>
+      }
+    </div>
+  }
   @else if(!loading() && !error()){<app-empty-state title="Tu biblioteca está vacía" message="Los juegos que adquieras aparecerán aquí."/><a class="button" routerLink="/catalogo">Explorar catálogo</a>}
  }
  @if(section()==='cloud'){
@@ -28,7 +54,7 @@
  @if(section()==='recomendaciones'){
   <label for="limit">Resultados</label><select id="limit" [value]="limit()" (change)="limit.set(+$any($event.target).value);load()"><option [value]="5">5</option><option [value]="10">10</option><option [value]="20">20</option><option [value]="30">30</option></select>
   @if(!loading() && recs().length){<div class="catalog-grid">@for(r of recs();track r.juego.id){<div><app-game-card [game]="r.juego"/><p class="rec-meta">Puntaje {{r.puntaje}} · Origen: {{r.origen}}</p></div>}</div>}
-  @else if(!loading() && !error()){<app-empty-state title="Sin recomendaciones guardadas" message="El backend aún no tiene recomendaciones almacenadas para esta cuenta; no se generan sugerencias de muestra."/>}
+  @else if(!loading() && !error()){<app-empty-state title="Sin recomendaciones" message="Todavía no hay sugerencias disponibles para tu cuenta."/>}
  }
 </section>
 
