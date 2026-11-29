@@ -1,0 +1,5 @@
+.play { display: grid; gap: 1rem; max-width: 40rem; margin: 0 auto; }
+.play h1, .play p { margin: 0; }
+.play canvas { display: block; width: 100%; max-width: 30rem; height: auto; border: 1px solid #395484; border-radius: .85rem; background: #131e36; }
+.play canvas:focus-visible { outline: 3px solid var(--steam-blue); outline-offset: 3px; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }

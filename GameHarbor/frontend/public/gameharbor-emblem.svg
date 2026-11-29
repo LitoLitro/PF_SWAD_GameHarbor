@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <clipPath id="ring"><circle cx="50" cy="50" r="45"/></clipPath>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#16254e"/><stop offset="1" stop-color="#0b1328"/></linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="47" fill="url(#sky)"/>
+  <path clip-path="url(#ring)" fill="#4887f5" d="M8 77C18 65 31 68 37 79C42 76 46 77 51 80C56 73 63 71 70 74C76 65 84 63 94 67L102 103H0Z"/>
+  <g fill="#f7f5f1">
+    <path d="M21 45L17 36Q16 35 19 34L25 33Q28 32 32 35Q25 39 21 45ZM21 47Q14 49 14 50Q15 51 22 51ZM23 53Q28 56 34 57Q30 61 27 61L21 62Q19 62 20 60Z"/>
+    <path d="M22 46C30 32 63 20 77 27C86 30 88 35 87 41C86 49 77 55 68 57L66 58C78 53 82 49 84 45Q81 40 82 32L81 31Q80 33 80 35C67 33 42 40 22 48Z"/>
+    <path d="M23 49C43 43 66 37 80 38Q80 41 82 45C70 54 37 57 23 51Z"/>
+    <path d="M37 58Q53 55 68 56L66 63Q65 66 61 67L47 68Q42 68 40 64Z"/>
+  </g>
+  <path fill="#0d1730" d="M46 60h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/>
+  <g fill="#0d1730"><circle cx="59" cy="59" r="1.1"/><circle cx="61.2" cy="61.2" r="1.1"/><circle cx="59" cy="63.4" r="1.1"/><circle cx="56.8" cy="61.2" r="1.1"/></g>
+  <circle cx="50" cy="50" r="46" fill="none" stroke="#426afa" stroke-width="3.4"/>
+</svg>

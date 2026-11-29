@@ -33,7 +33,7 @@ public class RecomendacionController {
     }
 
     @GetMapping("/recomendaciones")
-    @Operation(summary = "Obtener recomendaciones", description = "Devuelve las recomendaciones almacenadas para el usuario; la generación externa de ML no forma parte de este endpoint.")
+    @Operation(summary = "Obtener recomendaciones", description = "Consulta el modelo para el usuario autenticado y usa las recomendaciones guardadas si el modelo no devuelve resultados.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Recomendaciones devueltas", useReturnTypeSchema = true),
             @ApiResponse(responseCode = "400", description = "Límite fuera del rango 1–30"),
