@@ -47,16 +47,26 @@ def recommend():
     body = request.get_json(silent=True) or {}
     try:
         usuario_id = int(body["usuario_id"])
-        top_n = int(body.get("top_n", 3))
+        top_n = min(30, max(1, int(body.get("top_n", 3))))
+        compras = body.get("juegos_comprados")
+        compras = {int(juego_id) for juego_id in compras} if compras is not None else None
+        saldo = float(body["saldo"]) if "saldo" in body else None
     except (KeyError, TypeError, ValueError):
         return jsonify(error="Envíe un JSON con 'usuario_id' (entero) y opcionalmente 'top_n'"), 400
 
     reales = estado["reales"]
-    if usuario_id not in set(reales.USUARIO_ID):
+    perfil = reales[reales.USUARIO_ID == usuario_id].copy()
+    if perfil.empty and saldo is None:
         return jsonify(error=f"Usuario {usuario_id} no encontrado o no es CLIENTE"), 404
 
-    recs = train_model.recomendar(estado["modelo"], reales[reales.USUARIO_ID == usuario_id],
-                                  estado["biblioteca"], estado["features"], top_n=top_n)
+    if perfil.empty:
+        juegos, _, _ = train_model.preparar_catalogo()
+        perfil = juegos.assign(USUARIO_ID=usuario_id, USUARIO_NOMBRE="", AFINIDAD_CATEGORIA=0)
+    if saldo is not None:
+        perfil["USUARIO_SALDO"] = saldo
+        perfil["PUEDE_PAGAR"] = (saldo >= perfil.JUEGO_PRECIO).astype(int)
+    biblioteca = estado["biblioteca"] if compras is None else {(usuario_id, juego_id) for juego_id in compras}
+    recs = train_model.recomendar(estado["modelo"], perfil, biblioteca, estado["features"], top_n=top_n)
     return jsonify(
         usuario_id=usuario_id,
         recomendaciones=[
@@ -79,4 +89,4 @@ def train():
 cargar()
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
+    app.run(host=os.environ.get("ML_HOST", "127.0.0.1"), port=int(os.environ.get("PORT", 5000)))

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 226">
+  <g transform="translate(81 2) scale(2)" fill="#f7f5f1">
+    <path d="M12 47L5 35Q3 31 19 32Q14 38 12 47ZM12 50Q1 53 1 55Q1 57 13 59ZM14 62Q18 70 25 74Q5 79 9 73Z"/>
+    <path d="M14 49C22 23 63 6 90 30C70 24 42 34 14 49ZM14 53C44 38 72 29 88 32Q85 44 91 53C69 64 36 65 15 58ZM16 61C37 72 71 67 93 56L97 59Q91 72 72 74H34Q25 73 16 61ZM91 33Q93 30 96 36Q103 48 98 57Q89 53 91 33Z"/>
+    <path fill-rule="evenodd" d="M31 77H73Q80 77 83 74L78 86Q74 93 67 93H46Q40 93 37 88ZM44 80H47V83H51V86H47V90H44V86H40V83H44ZM66 81a1.7 1.7 0 1 0 .01 0ZM69.5 84.5a1.7 1.7 0 1 0 .01 0ZM66 88a1.7 1.7 0 1 0 .01 0ZM62.5 84.5a1.7 1.7 0 1 0 .01 0Z"/>
+  </g>
+  <text x="180" y="221" fill="#f7f5f1" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="48" font-weight="750" letter-spacing="-2">GameHarbor</text>
+</svg>
